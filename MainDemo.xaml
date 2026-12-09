@@ -1,0 +1,439 @@
+﻿<Window x:Class="PdfDemo.MainDemo"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PdfDemo"
+        mc:Ignorable="d"
+        Title="Pdf Demo" MinHeight="650" Height="650" MinWidth="800" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="10*" />
+            <ColumnDefinition Width="10*" />
+            <ColumnDefinition Width="10*" />
+            <ColumnDefinition Width="10*" />
+            <ColumnDefinition Width="10*" />
+            <ColumnDefinition Width="10*" />
+            <ColumnDefinition Width="10*" />
+            <ColumnDefinition Width="10*" />
+            <ColumnDefinition Width="10*" />
+            <ColumnDefinition Width="10*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="5*" />
+            <RowDefinition Height="3*" />
+            <RowDefinition Height="47*" />
+            <RowDefinition Height="40*" />
+            <RowDefinition Height="5*" />
+        </Grid.RowDefinitions>
+        <!-- Row 0-->
+
+        <Label Grid.Column="0" Grid.Row="0" Content="File Pdf"/>
+        <TextBox x:Name="TxtPdfFile" Grid.Column="1" Grid.ColumnSpan="5" Grid.Row="0"  TextWrapping="Wrap"  />
+        <Button x:Name="BtnOpenFileExplorer" Grid.Column="6" Grid.Row="0"  Content="..." Click="BtnOpenFileExplorer_Click"  />
+        <Label Grid.Column="7" Grid.Row="0" Content="Pwd"/>
+        <PasswordBox x:Name="PbPdfPdw" Grid.Column="8" Grid.ColumnSpan="2" Grid.Row="0"  />
+
+        <!-- Row 1-->
+        <!-- Row 2-->
+        <TabControl x:Name="tbControlMain" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="10" >
+            <TabItem x:Name="tbItemPage" Header="Document / Page">
+                <Grid>
+                    <Grid.RowDefinitions >
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="20*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*"/>
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                    </Grid.ColumnDefinitions>
+                    <!-- Row 0-->
+                    <Button x:Name="BtnGetNumPages" Grid.Row="0"  Grid.Column="0" Content="NumPages" Click="BtnGetNumPages_Click"    />
+                    <Button x:Name="BtnGetDocInfo" Grid.Column="2" Grid.Row="0"  Content="Doc Infos" Click="BtnGetDocInfo_Click"    />
+                    <!-- Row 1-->
+                    <Button x:Name="BtnPagesSize"  Grid.Row="1" Grid.Column="0"  Content="Pages Size" Click="BtnPagesSize_Click"    />
+                    <Button x:Name="BtnPageRotation" Grid.Row="1" Grid.Column="2" Content="Page Rotation" Click="BtnPageRotation_Click"      />
+
+                    <Button x:Name="BtnGetHash" Grid.Column="4" Grid.Row="0"  Content="Get Hash" Click="BtnGetHash_Click"    />
+                    <Button x:Name="BtnGetFilePermission" Grid.Column="6" Grid.Row="0"  Content="File Permissions" Click="BtnGetFilePermission_Click"    />
+                    <!-- Row 2-->
+                    <Label Grid.Column="0" Grid.Row="2" Content="Width"  VerticalAlignment="Top"   />
+                    <Label Grid.Column="0" Grid.Row="2" Content="Height"  VerticalAlignment="Bottom"  />
+                    <TextBox x:Name="TxtPageWidth" Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" Text="1"  TextWrapping="Wrap"  Height="20"  />
+                    <TextBox x:Name="TxtPageHeight" Grid.Column="1" Grid.Row="2" VerticalAlignment="Bottom" Text="1" TextWrapping="Wrap"  Height="20"  />
+
+                    <CheckBox x:Name="ChkRenderAnnot" Grid.Column="2" Grid.Row="2"  Grid.ColumnSpan="2" Content=" Annotation Rendering" IsChecked="False" VerticalAlignment="Center"/>
+                    <Button x:Name="BtnRenderPages" Grid.Row="2" Grid.Column="4"  Content="Render Pages"  Click="BtnRenderPages_Click"   />
+                    <!-- Row 3-->
+                    <Rectangle Grid.Row="3" Fill="LightCyan" Grid.ColumnSpan="10"/>
+
+                    <!-- Row 4-->
+                    <Button x:Name="BtnRepair"  Grid.Row="4" Grid.Column="0"  Content="Repair Pdf" Click="BtnRepair_Click"    />
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="tbItemFormFields" Header="FormFields">
+                <Grid>
+                    <Grid.RowDefinitions >
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="10*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="10*"/>
+                        <RowDefinition Height="20*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Label Grid.Column="0" Grid.Row="0" Content="Top"  VerticalAlignment="Top" />
+                    <Label Grid.Column="0" Grid.Row="0" Content="Bottom"  VerticalAlignment="Bottom" />
+                    <TextBox x:Name="TxtAcroTop" Text="0" Grid.Column="1"  Grid.Row="0"  TextWrapping="Wrap" VerticalAlignment="Top" Height="20" />
+                    <TextBox x:Name="TxtAcroBottom" Text="0" Grid.Column="1" Grid.Row="0"  TextWrapping="Wrap" VerticalAlignment="Bottom" Height="20" />
+                    <Label Grid.Column="2" Grid.Row="0" Content="Left"  VerticalAlignment="Top" />
+                    <Label Grid.Column="2" Grid.Row="0" Content="Right" VerticalAlignment="Bottom" />
+                    <TextBox x:Name="TxtAcroLeft" Text="0" Grid.Column="3" Grid.Row="0"  TextWrapping="Wrap"  VerticalAlignment="Top" Height="20"/>
+                    <TextBox x:Name="TxtAcroRight" Text="0" Grid.Column="3" Grid.Row="0"  TextWrapping="Wrap" VerticalAlignment="Bottom" Height="20" />
+                    <Label Grid.Column="4" Grid.Row="0" Content="Page" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <TextBox x:Name="TxtAcroPage" Text="1" Grid.Column="5" Grid.Row="0"  TextWrapping="Wrap" VerticalAlignment="Center"  />
+
+                    <Rectangle Grid.Row="0" Fill="LightCyan" Grid.Column="7"/>
+                    <!-- Row -->
+                    <Button x:Name="BtnGetFormFields" Grid.Column="8" Grid.Row="0"   Click="BtnGetFormFields_Click">
+                        <TextBlock Text="Get FormFields" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <Button x:Name="BtnGetSignatures" Grid.Column="9" Grid.Row="0" Click="BtnGetSignatures_Click">
+                        <TextBlock Text="Get Signatures" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <!-- Row -->
+                    <Rectangle Grid.Row="1" Fill="LightCyan" Grid.ColumnSpan="10"/>
+                    <Rectangle Grid.Row="3" Fill="LightCyan" Grid.Column="8" Grid.RowSpan="3" Grid.ColumnSpan="2"/>
+
+
+                    <!-- Row -->
+                    <Button x:Name="BtnAddSignature" Grid.Row="2" Grid.Column="1" Click="BtnAddSignature_Click">
+                        <TextBlock Text="New Signature Field" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <Button x:Name="BtnAddTextField" Grid.Row="2" Grid.Column="5"  Click="BtnAddTextField_Click">
+                        <TextBlock Text="New Text Field" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <Button x:Name="BtnUpdateTextField" Grid.Row="2" Grid.Column="7"  Click="BtnUpdateTextField_Click">
+                        <TextBlock Text="Update Text Field" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <Button x:Name="BtnRemoveFormField" Grid.Row="2" Grid.Column="9"  Click="BtnRemoveFormField_Click">
+                        <TextBlock Text="Remove  FormField" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <!-- Row -->
+                    <Label Grid.Column="0" Grid.Row="3" Content="Field Name" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <TextBox x:Name="TxtAcroName" Text="TxtField1" Grid.Column="1" Grid.Row="3" Grid.ColumnSpan="2" TextWrapping="Wrap"  VerticalAlignment="Center"  />
+                    
+                    <!-- Row -->
+                    <Label Grid.Column="3" Grid.Row="3" Content="Field Value" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <TextBox x:Name="TxtAcroValue" Text="Field Value" Grid.Column="4" Grid.Row="3" Grid.ColumnSpan="2" TextWrapping="Wrap"  VerticalAlignment="Center"  />
+                    <!-- Row -->
+                    <Rectangle Grid.Row="4" Fill="LightCyan" Grid.ColumnSpan="10"/>
+
+                    <!-- Row -->
+                    <Label Grid.Column="0" Grid.Row="5" Content="Date"  VerticalAlignment="Top" />
+                    <Label Grid.Column="0" Grid.Row="5" Content="Date Format"  VerticalAlignment="Bottom" />
+                    <TextBox x:Name="TxtDtValue" Text="2026-Jan-01" Grid.Column="1"  Grid.Row="5"  Grid.ColumnSpan="2" TextWrapping="Wrap" VerticalAlignment="Top" Height="20" />
+                    <TextBox x:Name="TxtDtFormat" Text="yyyy-mmm-dd" Grid.Column="1"  Grid.Row="5" Grid.ColumnSpan="2" TextWrapping="Wrap" VerticalAlignment="Bottom" Height="20" />
+                    <Button x:Name="BtnAddDateField" Grid.Row="5" Grid.Column="5" Click="BtnAddDateField_Click">
+                        <TextBlock Text="New Date Field" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <CheckBox x:Name="ChkSetTimeStamp" Content="Use TimeStamp" Grid.Row="5"  Grid.Column="3" Grid.ColumnSpan="2" IsChecked="True"></CheckBox>
+                    <Button x:Name="BtnUpdateDateField" Grid.Row="5" Grid.Column="7" Click="BtnUpdateDateField_Click">
+                        <TextBlock Text="Update Date Field" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="tbItemRadioAndCheckBox" Header="CheckBox And Radio Button">
+                <Grid>
+                    <Grid.RowDefinitions >
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="10*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="10*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="10*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                    </Grid.ColumnDefinitions>
+                    <!-- Row -->
+                    <Label Grid.Column="3" Grid.Row="0" Content="Page" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <TextBox x:Name="TxtAcroPageR" Text="1" Grid.Column="4" Grid.Row="0"  TextWrapping="Wrap"  VerticalAlignment="Center"  />
+                    <!-- Row -->
+                    <Rectangle Grid.Row="1" Fill="LightCyan" Grid.ColumnSpan="10"/>
+                    <!-- Row -->
+                    <Label Grid.Column="0" Grid.Row="2" Content="Check Name"  VerticalAlignment="Top" />
+                    <Label Grid.Column="0" Grid.Row="2" Content="Check Value"  VerticalAlignment="Bottom" />
+                    <TextBox x:Name="TxtChkName" Text="ChkBox1" Grid.Column="1"  Grid.Row="2" Grid.ColumnSpan="2" TextWrapping="Wrap" VerticalAlignment="Top" Height="20" />
+                    <TextBox x:Name="TxtChkLabel" Text="Male" Grid.Column="1"  Grid.Row="2" Grid.ColumnSpan="2" TextWrapping="Wrap" VerticalAlignment="Bottom" Height="20" />
+                    <CheckBox x:Name="ChkSelectCheckB" Content="Selected" Grid.Row="2"  Grid.Column="3"></CheckBox>
+
+                    <Label Grid.Column="4" Grid.Row="2" Content="Top"  VerticalAlignment="Top" />
+                    <Label Grid.Column="4" Grid.Row="2" Content="Bottom"  VerticalAlignment="Bottom" />
+                    <TextBox x:Name="TxtAcroTopC" Text="0" Grid.Column="5"  Grid.Row="2"  TextWrapping="Wrap" VerticalAlignment="Top" Height="20" />
+                    <TextBox x:Name="TxtAcroBottomC" Text="0" Grid.Column="5" Grid.Row="2"  TextWrapping="Wrap" VerticalAlignment="Bottom" Height="20" />
+
+                    <Label Grid.Column="6" Grid.Row="2" Content="Left"  VerticalAlignment="Top" />
+                    <Label Grid.Column="6" Grid.Row="2" Content="Right"  VerticalAlignment="Bottom" />
+                    <TextBox x:Name="TxtAcroLeftC" Text="0" Grid.Column="7" Grid.Row="2"  TextWrapping="Wrap"  VerticalAlignment="Top" Height="20"/>
+                    <TextBox x:Name="TxtAcroRightC" Text="0" Grid.Column="7" Grid.Row="2"  TextWrapping="Wrap" VerticalAlignment="Bottom" Height="20" />
+
+                    <Button x:Name="BtnAddCheckBox" Grid.Row="2" Grid.Column="8"   Click="BtnAddCheckBox_Click">
+                        <TextBlock Text="New CheckBox" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <Button x:Name="BtnUpdateCheckBox" Grid.Row="2" Grid.Column="9"   Click="BtnUpdateCheckBox_Click">
+                        <TextBlock Text="Update CheckBox" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <!-- Row -->
+                    <Rectangle Grid.Row="3" Fill="LightCyan" Grid.ColumnSpan="10"/>
+
+                    <!-- Row -->
+                    <Label Grid.Column="0" Grid.Row="4" Content="Radio Group"  VerticalAlignment="Top" />
+                    <TextBox x:Name="TxtRadioGroup" Text="RadioGroup1" Grid.Column="1"  Grid.Row="4" Grid.ColumnSpan="2"  TextWrapping="Wrap" VerticalAlignment="Top" Height="20" />
+
+                    <Button x:Name="BtnAddRadio" Grid.Row="4" Grid.Column="8"  Click="BtnAddRadio_Click">
+                        <TextBlock Text="New Radio Button" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <Button x:Name="BtnUpdateRadio" Grid.Row="4" Grid.Column="9"  Click="BtnUpdateRadio_Click">
+                        <TextBlock Text="Update Radio Button" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <!-- Row -->
+                    <CheckBox x:Name="ChkSelectRadioB" Content="Selected" Grid.Row="5"  Grid.Column="0" VerticalAlignment="Top" ></CheckBox>
+                    <Label Grid.Column="0" Grid.Row="5" Content="Radio Choise"  VerticalAlignment="Center" />
+                    <TextBox x:Name="TxtRadioField1" Text="Yes" Grid.Column="1"  Grid.Row="5" TextWrapping="Wrap" VerticalAlignment="Top" Height="20" />
+                    <TextBox x:Name="TxtRadioField2" Text="No" Grid.Column="1"  Grid.Row="5" TextWrapping="Wrap" VerticalAlignment="Bottom" Height="20" />
+                    <Label Grid.Column="2" Grid.Row="5" Content="Top"  VerticalAlignment="Top" />
+                    <TextBox x:Name="TxtAcroTopR1" Text="0" Grid.Column="3"  Grid.Row="5"  TextWrapping="Wrap" VerticalAlignment="Top" Height="20" />
+                    <Label Grid.Column="4" Grid.Row="5" Content="Bottom"  VerticalAlignment="Top" />
+                    <TextBox x:Name="TxtAcroBottomR1" Text="0" Grid.Column="5" Grid.Row="5"  TextWrapping="Wrap" VerticalAlignment="Top" Height="20" />
+                    <Label Grid.Column="6" Grid.Row="5" Content="Left"  VerticalAlignment="Top" />
+                    <TextBox x:Name="TxtAcroLeftR1" Text="0" Grid.Column="7" Grid.Row="5"  TextWrapping="Wrap"  VerticalAlignment="Top" Height="20"/>
+                    <Label Grid.Column="8" Grid.Row="5" Content="Right"  VerticalAlignment="Top" />
+                    <TextBox x:Name="TxtAcroRightR1" Text="0" Grid.Column="9" Grid.Row="5"  TextWrapping="Wrap" VerticalAlignment="Top" Height="20" />
+                    
+                    <Label Grid.Column="2" Grid.Row="5" Content="Top"  VerticalAlignment="Bottom" />
+                    <TextBox x:Name="TxtAcroTopR2" Text="0" Grid.Column="3"  Grid.Row="5"  TextWrapping="Wrap" VerticalAlignment="Bottom" Height="20" />
+                    <Label Grid.Column="4" Grid.Row="5" Content="Bottom"  VerticalAlignment="Bottom" />
+                    <TextBox x:Name="TxtAcroBottomR2" Text="0" Grid.Column="5" Grid.Row="5"  TextWrapping="Wrap" VerticalAlignment="Bottom" Height="20" />
+                    <Label Grid.Column="6" Grid.Row="5" Content="Left"  VerticalAlignment="Bottom" />
+                    <TextBox x:Name="TxtAcroLeftR2" Text="0" Grid.Column="7" Grid.Row="5"  TextWrapping="Wrap"  VerticalAlignment="Bottom" Height="20"/>
+                    <Label Grid.Column="8" Grid.Row="5" Content="Right"  VerticalAlignment="Bottom" />
+                    <TextBox x:Name="TxtAcroRightR2" Text="0" Grid.Column="9" Grid.Row="5"  TextWrapping="Wrap" VerticalAlignment="Bottom" Height="20" />
+                    <!-- Row -->
+                    <Rectangle Grid.Row="6" Fill="LightCyan" Grid.ColumnSpan="10"/>
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="tbItemSignature" Header="Signature ">
+                <Grid>
+                    <Grid.RowDefinitions >
+                        <RowDefinition Height="10*"/>
+                        <RowDefinition Height="10*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="10*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="10*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Row -->
+                    <CheckBox x:Name="ChkSignWindowsStore"  Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2" Content="From Windows Store" IsChecked="False" VerticalAlignment="Top" />
+                    <CheckBox x:Name="ChkSignInfo"  Grid.Column="2" Grid.Row="0" Content="Sign Info" IsChecked="False" VerticalAlignment="Top" IsEnabled="True"/>
+
+                    <!-- Row -->
+                    <Rectangle Grid.Row="1" Fill="LightCyan" Grid.ColumnSpan="10"/>
+                    <!-- Row -->
+                    <TextBlock  Grid.Column="0" Grid.Row="2" Text="FormField Sign. Name"  TextWrapping="WrapWithOverflow"/>
+                    <TextBox x:Name="TxtSignatureName" Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="2"  TextWrapping="Wrap"  />
+                    <Button x:Name="BtnSignExisting" Grid.Row="2" Grid.Column="4"  Content="Sign Existing" Click="BtnSignExisting_Click"   />
+                    <Button x:Name="BtnSignExistingAutoRendering" Grid.Row="2" Grid.Column="6"  Click="BtnSignExistingAutoRendering_Click">
+                        <TextBlock Text="Sign Existing Auto Render" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <!-- Row -->
+                    <Rectangle Grid.Row="3" Fill="LightCyan" Grid.ColumnSpan="10"/>
+                    <!-- Row -->
+                    <Label Grid.Column="0" Grid.Row="4" Content="Top"  VerticalAlignment="Top" />
+                    <Label Grid.Column="0" Grid.Row="4" Content="Bottom"  VerticalAlignment="Bottom" />
+
+                    <TextBox x:Name="TxtSignTop" Text="0" Grid.Column="1"  Grid.Row="4"  TextWrapping="Wrap" VerticalAlignment="Top" Height="20" />
+                    <TextBox x:Name="TxtSignBottom" Text="0" Grid.Column="1" Grid.Row="4"  TextWrapping="Wrap" VerticalAlignment="Bottom" Height="20" />
+                    <Label Grid.Column="3" Grid.Row="4" Content="Left"  VerticalAlignment="Top" />
+                    <Label Grid.Column="3" Grid.Row="4" Content="Right"  VerticalAlignment="Bottom" />
+                    <TextBox x:Name="TxtSignLeft" Text="0" Grid.Column="4" Grid.Row="4"  TextWrapping="Wrap"  VerticalAlignment="Top" Height="20"/>
+                    <TextBox x:Name="TxtSignRight" Text="0" Grid.Column="4" Grid.Row="4"  TextWrapping="Wrap" VerticalAlignment="Bottom" Height="20" />
+
+                    <Label Grid.Column="6" Grid.Row="4" Content="Page"  VerticalAlignment="Center" />
+                    <TextBox x:Name="TxtSignPage" Text="1" Grid.Column="7" Grid.Row="4"  TextWrapping="Wrap" VerticalAlignment="Center" Height="20" />
+                    <!-- Row -->
+                    <Button x:Name="BtnSignNew" Grid.Row="5" Grid.Column="1"  Content="New Sign" Click="BtnSignNew_Click"   />
+                    <Button x:Name="BtnSignNewAutoRendering" Grid.Row="5" Grid.Column="3"  Click="BtnSignNewAutoRendering_Click">
+                        <TextBlock Text="New Sign Auto Render" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <!-- Row -->
+                    <Rectangle Grid.Row="6" Fill="LightCyan" Grid.ColumnSpan="10"/>
+
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="tbItemText" Header="Text Search">
+                <Grid>
+                    <Grid.RowDefinitions >
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="20*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                    </Grid.ColumnDefinitions>
+                    <!-- Row 0-->
+                    <Label Grid.Column="0" Grid.Row="0" Content="Search Text"/>
+                    <TextBox x:Name="TxtTextSearch" Grid.Column="1" Grid.ColumnSpan="3" Grid.Row="0"  TextWrapping="Wrap"  />
+                    <CheckBox x:Name="ChkCaseSensitive" Grid.Row="0" Grid.Column="4" Grid.ColumnSpan="2" Content="Case Sensitive" IsChecked="False" VerticalAlignment="Top"/>
+                    <CheckBox x:Name="ChkWholeWord" Grid.Row="0" Grid.Column="4" Grid.ColumnSpan="2" Content="Whole Word" IsChecked="True" VerticalAlignment="Bottom"/>
+                    <Button x:Name="BtnSearchText" Grid.Row="0" Grid.Column="6"  Content="Search Text" Click="BtnSearchText_Click"   />
+                    <!-- Row 1-->
+                    <Rectangle Grid.Row="1" Fill="LightCyan" Grid.ColumnSpan="10" Grid.RowSpan="4"/>
+                    <!-- Row 2-->
+                    <!-- Row 3-->
+                    <!-- Row 4-->
+
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="tbItemAnnotation" Header="Annotation">
+                <Grid>
+                    <Grid.RowDefinitions >
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="10*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="29*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                        <ColumnDefinition Width="10*" />
+                    </Grid.ColumnDefinitions>
+                    <!-- Row 1-->
+                    <Button x:Name="BtnGetAllAnnot" Grid.Row="0" Grid.Column="0" Click="BtnGetAllAnnot_Click">
+                        <TextBlock Text="Get All Annotation" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <Button x:Name="BtnGetInkAnnot" Grid.Row="0" Grid.Column="2" Click="BtnGetInkAnnot_Click">
+                        <TextBlock Text="Get Ink Annotation" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <Button x:Name="BtnGetStickyNote" Grid.Row="0" Grid.Column="4" Click="BtnGetStickyNote_Click">
+                        <TextBlock Text="Get Sticky Note" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <Rectangle Grid.Row="1" Fill="LightCyan" Grid.ColumnSpan="10"/>
+                    <!-- Row 2-->
+                    <Label Grid.Column="0" Grid.Row="2" Content="X"  VerticalAlignment="Top" />
+                    <Label Grid.Column="0" Grid.Row="2" Content="Y"  VerticalAlignment="Bottom" />
+                    <TextBox x:Name="TxtAnnotX" Text="0" Grid.Column="1"  Grid.Row="2"  TextWrapping="Wrap" VerticalAlignment="Top" Height="20" />
+                    <TextBox x:Name="TxtAnnotY" Text="0" Grid.Column="1" Grid.Row="2"  TextWrapping="Wrap" VerticalAlignment="Bottom" Height="20" />
+                    <Label Grid.Column="2" Grid.Row="2" Content="Page"  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <TextBox x:Name="TxtAnnotPage" Text="1" Grid.Column="3" Grid.Row="2"  TextWrapping="Wrap" VerticalAlignment="Center" Height="20" />
+                    <ComboBox x:Name="CmbAnnotFile"  Grid.Column="4"  Grid.Row="2" Grid.ColumnSpan="2" Height="25" VerticalAlignment="Center">
+                        <ComboBoxItem IsSelected="True">InkAnnot10.txt</ComboBoxItem>
+                        <ComboBoxItem IsSelected="False">InkAnnot20.txt</ComboBoxItem>
+                        <ComboBoxItem IsSelected="False">InkAnnot30.txt</ComboBoxItem>
+                    </ComboBox>
+                    <Label Grid.Column="6" Grid.Row="2" Content="Name"  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <TextBox x:Name="TxtAnnotName" Text="Annotation 1" Grid.Column="7" Grid.Row="2" Grid.ColumnSpan="2"  TextWrapping="Wrap" VerticalAlignment="Center" Height="20" />
+                    <Button x:Name="BtnAnnotColDial" Grid.Row="2" Grid.Column="9" Click="BtnAnnotColDial_Click">
+                        <TextBlock Text="Select Color" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+
+                    <!-- Row 3-->
+                    <Button x:Name="BtnAddInkAnnot" Grid.Row="4" Grid.Column="1" Click="BtnAddInkAnnot_Click">
+                        <TextBlock Text="Add Ink Annotation" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <Button x:Name="BtnAddStickyNote" Grid.Row="4" Grid.Column="4"  Click="BtnAddStickyNote_Click">
+                        <TextBlock Text="Add Sticky Note" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+
+                    <Button x:Name="BtnRemoveAnnotation" Grid.Row="4" Grid.Column="7"  Click="BtnRemoveAnnotation_Click">
+                        <TextBlock Text="Remove Annotation" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </Button>
+                    <!-- Row 4-->
+                    <Rectangle Grid.Row="3" Fill="LightCyan" Grid.ColumnSpan="10"/>
+                    
+                    <Rectangle Grid.Row="5" Fill="LightCyan" Grid.ColumnSpan="10"/>
+
+                </Grid>
+            </TabItem>
+        </TabControl>
+        <!-- Row 3-->
+        <ScrollViewer Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="10" >
+            <TextBox x:Name="TxtLog"
+                     Background="Transparent"
+                     BorderThickness="1"
+                     Text="{Binding Text, Mode=OneWay}"
+                     IsReadOnly="True"
+                     TextWrapping="Wrap" />
+        </ScrollViewer>
+        <!-- Row 4-->
+        <Button x:Name="BtnCleanLog" Grid.Column="9" Grid.Row="4"  Content="Clean Log" Click="BtnCleanLog_Click"     />
+    </Grid>
+</Window>
