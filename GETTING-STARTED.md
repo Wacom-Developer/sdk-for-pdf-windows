@@ -62,7 +62,7 @@ Replace `<ACCESS_TOKEN>` with your access token. The token gives access to your 
 ### Opening and building the solution
 
 - Clone or download this sample repository.
-- Open `PdfDemoSamples.sln` in Visual Studio 2022 (or later).
+- Open `PdfDemoSamples.sln` in Visual Studio 2026 (or later).
 - Let Visual Studio restore the NuGet packages referenced in `PdfDemo.csproj`, in particular `Wacom.PDF.Lib`, `System.Drawing.Common` and `ColorFontPickerWPF`. If the `Wacom.PDF.Lib` package cannot be resolved, check that the Wacom feed has been added, as described in [Adding the Wacom NuGet feed](#adding-the-wacom-nuget-feed).
 - Select the `x64` or `x86` target platform and build the solution. `AnyCPU` is not supported, as the SDK contains native components.
 - Add your license, as described in [Setting up the license](#setting-up-the-license), then run the `PdfDemo` project.
